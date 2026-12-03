@@ -1,14 +1,14 @@
 # Adaptive Value Creation
 
-AI agents can shorten the time it takes to implement a software change. That does not necessarily shorten the time it takes to discover whether the change was worth making.
+A team can ship working software faster while the organization becomes slower at deciding what is worth building. When implementation accelerates but discovery, assurance or outcome evaluation does not, changes may accumulate faster than the evidence needed to guide them.
 
-**Adaptive value creation** explores how the disciplines involved in software-enabled value creation can work together, learn from outcomes, and adapt without surrendering their own responsibilities or decision-making authority.
+**Adaptive value creation** investigates collective adaptation when the capabilities and feedback times of different disciplines change unevenly, particularly as AI agents gain speed, concurrency and delegated autonomy. It is about the interfaces between independently adaptive teams, not a new methodology for each team.
 
-The central question is: **How can independently adaptive teams collectively become an adaptive organization?**
+The central research question is: **Under what conditions can independently adaptive teams turn local improvements in capability into better shared outcomes?**
 
 ## The value creation loop
 
-![The adaptive value creation loop. Eight connected activities with shared intent and evidence, from problem through learning and back to problem.](./value-creation-loop.svg)
+![Eight activities from problem to learning, alongside independent discovery, engineering, delivery and observation loops connected by intent, evidence and decision rights.](./value-creation-loop.svg)
 
 | Activity | Guiding question | Primary responsibility (illustrative) |
 |---|---|---|
@@ -23,6 +23,8 @@ The central question is: **How can independently adaptive teams collectively bec
 
 The loop is a reference model, not a sequence of departments or mandatory gates. Activities overlap, discoveries can send work back to earlier decisions, and a hypothesis can be tested without writing or deploying software. Ownership depends on the organization; a cross-functional product team may hold several responsibilities.
 
+Context and learning are continuous as well as named activities. The upper part of the diagram is a reference path for a software-mediated product hypothesis; the lower part shows a different view of the same system: independent disciplines exchanging evidence and decisions as needed, at their own rates.
+
 ## Complementary disciplines
 
 The starting point is to connect existing approaches rather than invent a single methodology that replaces them.
@@ -34,11 +36,24 @@ The starting point is to connect existing approaches rather than invent a single
 
 Self-Steering Software Engineering remains an independent framework. This project explores the interfaces between it and the other disciplines, including how product intent and evidence reach engineering and how engineering discoveries inform product decisions.
 
+## What is the research contribution?
+
+Closing the customer feedback loop and organizing around value are established ideas, not inventions of this project. [HYPEX](https://doi.org/10.1007/978-3-319-11283-1_13) and [RIGHT](https://doi.org/10.1016/j.jss.2016.03.034) are especially close predecessors in continuous experimentation. [Evidence-Based Management](https://www.scrum.org/resources/online-evidence-based-management-guide) and [Team Topologies](https://teamtopologies.com/key-concepts-content/team-interaction-modeling-with-team-topologies) provide complementary perspectives on outcomes and team interaction.
+
+Our proposed focus is the **coordination of asynchronous learning loops under uneven acceleration**. Four candidate mechanisms are:
+
+- Discoverable intent with a way to identify consequential changes and stale assumptions.
+- Explicit local decision authority, escalation and acknowledgment of material evidence.
+- Traceability from hypotheses to outcomes, with independent standards of evidence.
+- Regulation of work in progress when verification, exposure or learning capacity becomes a constraint.
+
+These mechanisms are hypotheses to test, not requirements to impose. The [foundational essay](./adaptive-value-creation.md) explains the prior work, mechanisms, expected costs and ways to test them.
+
 ## Principles
 
 - Shared outcomes, locally owned decisions.
 - Explicit, discoverable intent, constraints and evidence rather than task-only handoffs.
-- Feedback as early as it is useful, not only after release.
+- Feedback as early as it is useful, not only after release; consequential evidence reaches someone authorized to act.
 - Human accountability for objectives, binding constraints and consequential decisions.
 - Learning within each discipline and across their interfaces.
 - Evidence over activity metrics; mechanisms should earn their maintenance cost.
@@ -51,7 +66,7 @@ Self-Steering Software Engineering remains an independent framework. This projec
 
 ## Status
 
-This is an early research direction, not a validated methodology, organizational blueprint or software platform. The premise that agentic engineering changes the economics and bottlenecks of the wider value creation loop needs empirical testing. Criticism, alternative models and field experience are welcome in [GitHub Issues](https://github.com/grove/adaptive-value-creation/issues).
+This is an early research direction, not a validated methodology, organizational blueprint or software platform. AI does not uniformly accelerate engineering; whether uneven acceleration makes these coordination mechanisms more valuable is an empirical question. Criticism, alternative models and field experience are welcome in [GitHub Issues](https://github.com/grove/adaptive-value-creation/issues).
 
 ## License
 
