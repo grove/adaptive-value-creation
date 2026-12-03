@@ -88,6 +88,19 @@ Flow regulation does not mean a global cap on all work. A team can perform resea
 
 No central orchestrator is assumed. Existing issues, research summaries, decision records, PRs, releases and experiment registries can serve as the connections. Access to a reference does not authorize access to its contents. A conversation may be the right interface for ambiguous, high-stakes or novel decisions; only the consequential outcome needs a durable record.
 
+### Does the dependency still need to exist?
+
+Better coordination is not always the right intervention. [Compounding Engineering](https://grove.github.io/compounding-engineering/foundations.html) distinguishes making existing work faster, automating a repeated procedure, and transforming work by removing the need for that procedure. This distinction applies directly to cross-disciplinary interfaces.
+
+| Recurring dependency | Improve the interaction | Automate routine coordination | Redesign the dependency |
+|---|---|---|---|
+| Product waits for analytics to prepare a standard experiment result. | Clarify requests and evaluation definitions. | Prepare a reviewed, standardized report automatically. | Enable product to evaluate eligible experiments independently within an assured analysis capability. |
+| Delivery waits for a specialist to approve each exposure. | Make relevant evidence available earlier. | Check shared eligibility and exposure constraints automatically. | Delegate standing exposure rights for a demonstrably safe class of changes, with enforceable limits. |
+
+These are alternatives to compare, not stages of maturity. Identify what the interaction protects: a genuine decision, information, an obligation, a shared resource or a safety invariant. A simple shared check may be cheaper and more robust than distributing authority. Delegation cannot create capacity that does not exist, remove real causal interference between experiments or waive assurance obligations. New dependencies and failures of the automated mechanism need explicit handling.
+
+Removing a handoff is valuable only if the receiving team can perform the relevant work reliably at the required quality and total cost, without merely shifting hidden work or risk elsewhere. Assess demand served and not served, exceptional cases, oversight, maintenance and the effort of all affected teams. Compounding Engineering's [proposed coordination experiment](https://grove.github.io/compounding-engineering/adoption/experiments.html#coordination-experiment) provides a more developed comparison of existing practice, automated coordination and redesigned boundaries. Begin in shadow mode where delegated authority or shared safety constraints are at stake.
+
 ## 5. Related work and the research boundary
 
 The underlying principles have substantial prior art. The following is a selective starting point, not a systematic literature review or a claim of novelty.
@@ -100,6 +113,7 @@ The underlying principles have substantial prior art. The following is a selecti
 | [Team Topologies — team interaction modeling](https://teamtopologies.com/key-concepts-content/team-interaction-modeling-with-team-topologies) | Team boundaries and different forms of interaction to support flow. | Complementary lens for choosing collaboration rather than adding permanent coordination. |
 | [DORA 2025 State of AI-assisted Software Development](https://research.google/pubs/dora-2025-state-of-ai-assisted-software-development-report/) | Evidence relating AI use to organizational capabilities and performance. | Motivation for testing the system-level effects of AI, not validation of this model. |
 | [Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering) | Bounded technical reassessment, independent verification and cumulative engineering capability. | A complementary model within engineering, not a framework to extend here. |
+| [Compounding Engineering](https://github.com/grove/compounding-engineering) | Capability investment, workflow transformation, coordination avoidance, learning and compounding. | Direct overlap with dependency redesign and capability economics; we borrow its distinctions and evaluation methods, focusing on inheritance and decisions across disciplines. |
 
 Continuous discovery, Lean Startup, DevOps, site reliability engineering, organizational learning, systems thinking and flow management provide further relevant foundations. The distinction being investigated is the interaction between uneven changes in local capability and cross-disciplinary coordination. We do not claim that these predecessors lack feedback, autonomy, interfaces or flow controls.
 
@@ -113,7 +127,27 @@ Product learning updates beliefs about needs and solutions. Engineering learning
 
 The latter is the object of this research. For example, if analytics repeatedly cannot attribute outcomes to a release, investigate the interface between exposure and observation rather than mandate a new reporting process across the organization. Evaluate whether a small improvement to exposure traceability helps in future initiatives without adding disproportionate overhead.
 
-See [How Adaptive Value Creation Works](./how-it-works.md) for a hypothetical onboarding initiative and an example of how competing changes and stale assumptions can disrupt the feedback loop.
+### Capability inheritance across disciplines
+
+An iteration may produce a better outcome and leave behind something useful for future work. These are separate returns. The distinctions in [Compounding Engineering's foundations](https://grove.github.io/compounding-engineering/foundations.html) help avoid treating all accumulated learning as compounding:
+
+| Effect | What would count |
+|---|---|
+| Accumulation | Knowledge, code, checks or decisions are retained. |
+| Recurring return | An investment continues to save effort on eligible work. |
+| Complementarity | Two investments are more useful together. |
+| Composition | Existing capabilities are combined to perform a new kind of work. |
+| Compounding | Earlier investments reduce the cost or improve the quality of developing a different capability, after adaptation and upkeep are counted. |
+
+Our cross-disciplinary question is whether an investment made to solve a problem in one discipline enables a different capability to be developed more effectively in another. For example, engineering's verified assignment and outcome instrumentation might help analytics develop a reusable evaluation capability. That capability might later contribute to discovery developing an independent way to test a bounded class of hypotheses. None of these connections is automatic.
+
+The receiving discipline needs appropriate access, understanding, authority, resources and a way to recognize when the inherited capability does not apply. A copied report or interface specification is not proof of transfer. Test whether someone other than the original author can use the capability appropriately on unfamiliar work and escalate exceptions. Retire knowledge and tooling when their assumptions no longer hold.
+
+To evaluate an investment, distinguish its immediate return, recurring returns, any time or funding subsequently reinvested, and the contribution of inherited capabilities to a later investment. Reinvestment can be valuable without compounding in the stricter sense. Compare against a credible alternative for developing the later capability to the same quality standard, accounting for adaptation, support, maintenance and any work shifted to others. Do not infer compounding merely from reuse or from adding together unrelated local productivity gains.
+
+The [Compounding Engineering investment canvas](https://grove.github.io/compounding-engineering/adoption/investment-canvas.html) already provides a practical way to reason about the constrained outcome, investment costs, ownership, expected inheritance and stopping conditions. Use it where useful rather than introduce a new mandatory template. This project investigates the cross-disciplinary connection, not a separate theory of capability investment.
+
+See [How Adaptive Value Creation Works](./how-it-works.md) for a hypothetical onboarding initiative, an example of how competing changes and stale assumptions disrupt the feedback loop, and a follow-on capability investment.
 
 ## 7. Testable propositions
 
@@ -126,6 +160,8 @@ These propositions turn the research direction into questions that can be suppor
 | P3: Explicit authority and disposition of material findings reduce decision latency. | Introduce bounded escalation and record when findings reach an owner, receive a decision and are acted on; track unnecessary escalations. | Decisions are no faster or become worse; added approval work offsets gains. |
 | P4: Linked hypothesis and exposure records increase the fraction of initiatives with credible outcome-informed decisions. | Compare comparable initiatives with and without minimal links; independently assess evidence quality and resulting decisions, including no-build outcomes. | More links and reporting but no improvement in credible evidence or decision quality. |
 | P5: Selective limits on dependent work improve learning flow when evaluation is constrained. | Compare similar exposure groups or time periods using existing controls versus explicit queue or interference limits; track time to decision, outcomes, safety and total cost. | Limits slow useful independent work, reduce valuable experiments or fail to improve interpretation. |
+| P6: For recurring, sufficiently understood interactions, redesigning the dependency can improve shared outcomes more economically than coordinating it repeatedly. | Compare capable existing practice, inexpensive automated coordination and bounded independent action for the same eligible class of work. Include refused and unfinished requests, exceptions, risk, evidence quality and total cost across teams. | A shared check is cheaper; independent action loses coverage or assurance; maintenance or work shifted to other teams offsets the gains. |
+| P7: A capability developed in one discipline can reduce the cost or improve the quality of developing a different capability in another. | Identify a later worthwhile capability and document what it inherits. Compare its development effort and results against a credible alternative without that inheritance, including adaptation, support and ongoing costs. Test independent use and limits on representative unfamiliar work. | Reuse only saves effort on existing tasks; the later investment requires as much work or achieves no better quality; costs or dependencies erase the benefit. |
 
 ## 8. How to investigate the idea
 
@@ -140,10 +176,12 @@ Candidate measures are:
 - Frequency and cost of rework attributable to stale or missing cross-team information.
 - Share of initiatives with interpretable outcome and guardrail evidence; quality of decisions assessed independently where practical.
 - Shared outcomes, risk, total human and compute effort, and coordination or maintenance overhead.
+- For dependency redesign: the eligible needs served, refused or escalated; required human interventions; assurance, ownership and upkeep.
+- For capability inheritance: a distinct later capability, its alternative development path, inherited resources and knowledge, adaptation and support cost, achieved quality, and any separate reinvestment of recovered capacity.
 
 Measures are diagnostic, not universal targets. Shorter decision time is not better if important evidence is ignored. Less escalation is not better if unauthorized decisions increase. An intervention should be retained only where its benefits justify its cost and relevant risks remain acceptable.
 
-Small, tightly integrated teams with rich shared context may already have effective interfaces. Where there is little delegated autonomy, no meaningful bottleneck or no overlapping dependency, the added mechanisms may be unnecessary. Do not add them for maturity points.
+Small, tightly integrated teams with rich shared context may already have effective interfaces. Where there is little delegated autonomy, no meaningful bottleneck or no overlapping dependency, the added mechanisms may be unnecessary. A capability can earn its keep by providing a recurring return even if it never compounds. Do not add mechanisms for maturity points or invest in speculative reuse at the expense of a valuable current outcome.
 
 ## Open questions
 
@@ -152,6 +190,8 @@ Small, tightly integrated teams with rich shared context may already have effect
 - How should decision owners resolve competing objectives when no single shared metric captures the trade-off?
 - How can organizations maintain credible evidence when several agents or experiments affect the same context?
 - Which improvements transfer across initiatives, and which are expensive local fixes?
+- When is a shared decision or check preferable to redesigning a dependency?
+- What evidence distinguishes cross-disciplinary capability inheritance from reuse, reinvestment and ordinary learning?
 - When are existing continuous experimentation and team-interaction practices sufficient without modification?
 
 Adaptive value creation is an early research direction. Its value will depend on field experience, comparison with prior work and counterexamples—not the number of mechanisms proposed.

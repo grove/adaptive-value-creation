@@ -112,6 +112,30 @@ These are local learning decisions, not automatic organization-wide rules. A wor
 
 The loop closes with an informed decision and a better-defined next problem—not merely a completed ticket.
 
+### Follow the next investment — can the work change?
+
+Consider what remains after the onboarding experiment: a verified measurement contract, stable assignment, exposure history, knowledge of eligibility and an analysis that someone knows how to interpret. The first experiment has an immediate product return. Retaining these resources is accumulation; using the same report to save analysis time on later experiments would be a recurring return.
+
+Suppose the product team now has a recurring need to investigate low-risk onboarding hypotheses, such as whether clearer explanations help users prepare for verification. Analytics usually needs to configure and check each evaluation. Before investing in a solution, discovery still needs evidence that the question is worth testing.
+
+The teams identify three possible arrangements:
+
+| Arrangement | What changes |
+|---|---|
+| Improve the existing interaction | Product provides a clearer experiment request; analytics configures and evaluates it. |
+| Automate routine coordination | A tool prepares standard analysis and checks for an analyst to review. |
+| Redesign the dependency | An assured self-service capability allows product to configure and interpret a defined class of experiments without a new specialist request for each one. |
+
+They choose a bounded comparison, not a commitment to self-service. Analytics owns the evaluation method, engineering and operations own the machinery they maintain, and product owns the hypothesis and adoption decision. The applicable assurance owners agree which experiment types are eligible. Unknown event definitions, interacting exposures, changed eligibility, missing data, invalid assumptions and consequential safety decisions still require appropriate review. A report cannot by itself confer authority to release a change.
+
+For this hypothetical investment, analytics would try to develop a reusable evaluation capability using the existing verified events and exposure history rather than start from scratch. A product colleague who did not build it would then try to apply it to the explanation experiment, initially alongside the existing analyst-led process. The comparison would check whether they can specify the correct population, recognize unsupported designs, interpret uncertainty and reach an appropriately qualified decision. No new live authority is granted merely because the tool produces the expected report.
+
+The decision owners set an investment cap, quality requirements and a review trigger before the trial. They compare time to an interpretable decision, supported and unsupported requests, human attention, maintenance and assurance cost across disciplines. If the automated shared check proves cheaper, or the receiving team cannot interpret the evidence reliably without specialist help, keep that arrangement instead of removing the handoff.
+
+This would establish an independent evaluation capability only if people can use it reliably. Repeated reductions in analyst requests would establish a recurring return. A stronger claim of compounding would require evidence that the earlier engineering investment made the **development of the new analytics capability** cheaper or better than a credible alternative, accounting for adaptation and upkeep. If analytics later helps discovery develop a different capability for independent investigation, evaluate that inheritance separately. Freed analyst time allocated to a new initiative is valuable reinvestment, not proof of compounding by itself.
+
+This follow-on is a proposed investigation, not an observed benefit. [Compounding Engineering's foundations](https://grove.github.io/compounding-engineering/foundations.html) explain the distinctions; its [investment canvas](https://grove.github.io/compounding-engineering/adoption/investment-canvas.html) can be used to plan the comparison. The question for Adaptive Value Creation is whether that investment changes how the disciplines can work together while preserving their responsibilities.
+
 ## 2. What actually crossed the boundaries?
 
 The important exchanges were not status updates. They changed what someone could decide.
@@ -151,6 +175,8 @@ Observation: Outcome analysis and research findings
 
 Decision: Retain with monitoring; investigate user understanding
 Follow-up: Discovery question; local improvement candidates
+Potential inheritance: Verified measurement contract and exposure history
+Related investment: Evaluate independently usable analysis for eligible experiments
 ```
 
 This is not a new mandatory template. It shows the minimum connections a reader would need to follow the reasoning from the problem to the decision. An actual record could be smaller, with links to authoritative sources rather than duplicated descriptions. The identifiers are illustrative, not real repository links.
@@ -184,7 +210,7 @@ A minimal adoption experiment needs no new platform:
 
 Compare against how similar initiatives previously worked, and agree in advance what benefit would justify keeping the intervention. Useful observations include missing or invalid measurement plans, avoidable rework due to lost context, time to an evidence-informed decision, age of unresolved findings and dependent work, total coordination cost, and whether important findings reached someone empowered to act. A single example cannot demonstrate a general causal improvement. The [foundational essay](./adaptive-value-creation.md#7-testable-propositions) gives candidate propositions and conditions under which the mechanisms may fail.
 
-Only introduce additional tooling or procedures when recurring friction warrants the investment. If a short conversation resolves an ambiguity more effectively than a standardized handoff, have the conversation and record the consequential decision.
+Only introduce additional tooling or procedures when recurring friction warrants the investment. If a short conversation resolves an ambiguity more effectively than a standardized handoff, have the conversation and record the consequential decision. For recurring dependencies, compare better coordination with automation and redesign; borrow the [proposed coordination experiment](https://grove.github.io/compounding-engineering/adoption/experiments.html#coordination-experiment) rather than invent a separate protocol. If one investment may enable a later capability, record that link and assess the later development cost and quality separately.
 
 ## 6. Local success is not necessarily shared success
 
@@ -198,6 +224,6 @@ Only introduce additional tooling or procedures when recurring friction warrants
 
 The aim is not to replace every local measure with one product metric. Correctness, security, reliability and domain expertise matter independently. It is to ensure that local decisions are informed by shared intent, that trade-offs reach the appropriate decision owners, and that evidence can alter the collective trajectory.
 
-[Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering) focuses on improving how engineering exercises technical judgment. Adaptive value creation focuses on how the disciplines connect their judgment and learning. Both remain research directions; this walkthrough illustrates a possible collaboration pattern rather than proving its effectiveness.
+[Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering) focuses on improving how engineering exercises technical judgment. [Compounding Engineering](https://github.com/grove/compounding-engineering) investigates transformations and capability investments, including the economics of coordination. Adaptive value creation focuses on how disciplines connect their judgment, learning and capabilities. These are complementary research directions; this walkthrough illustrates possible collaboration and investment patterns rather than proving their effectiveness.
 
 **Independent responsibilities. Shared outcomes. Continuous feedback.**
