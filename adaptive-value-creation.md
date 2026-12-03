@@ -1,124 +1,159 @@
 # Adaptive value creation
 
-*From faster execution to faster learning*
+*Collective adaptation when local capabilities change at different rates*
 
 ## The problem beyond engineering
 
-Suppose a team can implement in an afternoon a change that previously took a week. The change passes every test, reaches production and is used by customers. Yet nobody can tell whether the original problem has become less severe: the success criteria were unclear, the relevant events were not recorded, and the evidence that motivated the work is disconnected from the implementation.
+Imagine that a product organization reduces the time required to implement a change from a week to an afternoon. Three changes are now ready for release before the first has produced interpretable evidence. They affect overlapping parts of onboarding, one relies on a recently invalidated assumption, and another is waiting for an assurance reviewer. All three teams are meeting their local delivery targets.
 
-This is a hypothetical example, but it illustrates a distinction. Faster implementation is useful only insofar as it contributes to better outcomes at an acceptable cost and risk. A team can improve one part of the process while the larger system continues to produce poorly understood results.
+This is an illustrative failure mode, not a reported case. Faster implementation need not improve the speed or quality of decisions about what is worth doing.
 
-[Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering) addresses a related problem inside engineering: agents can follow a technical plan and keep the build green while creating unnecessary complexity. It proposes concurrent execution, strategy and capability feedback loops that make technical reassessment and accumulated engineering judgment part of the engineering environment.
+[Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering) addresses a related problem inside engineering: agents can complete tasks and satisfy tests while creating unnecessary complexity. Its concurrent execution, strategy and capability loops put technical reassessment and cumulative engineering judgment inside the engineering environment.
 
-Adaptive value creation asks a complementary question. What happens around engineering, and how do independently adaptive disciplines coordinate their decisions when execution becomes substantially cheaper or faster?
+Adaptive value creation complements that work. It investigates the **interfaces between independently adaptive disciplines** rather than their internal methodologies. The proposed research contribution is to understand how unequal changes in capacity, autonomy and feedback time affect collective adaptation, and which coordination mechanisms improve it at an acceptable cost.
 
-Our working hypothesis is that, in at least some contexts, the relative cost of discovering worthwhile problems, formulating testable hypotheses, exchanging context and interpreting outcomes will rise as implementation costs fall. That is not a claim that engineering ceases to be difficult, nor that the same bottleneck exists everywhere. The organization needs to locate its actual constraint rather than presume where it is.
+The question is not whether feedback loops are useful. It is whether the organization can still make coherent, evidence-informed decisions when its local learning loops operate at different speeds.
 
-## The loop
+## 1. What counts as value?
 
-![The adaptive value creation loop](./value-creation-loop.svg)
+By value, we mean a desirable change in outcomes for the people or institutions the organization serves, relative to the costs, alternatives and risks of achieving it. Outcomes may include customer benefit, reduced harm, public-service accessibility, financial sustainability, reliability or future capability. They need not be reducible to money or a single metric.
+
+An accountable decision owner should make the intended outcome, affected groups, relevant trade-offs and binding constraints explicit. Security, legal obligations and other non-negotiable requirements cannot be traded away for a better conversion rate. A decision not to build may create value by avoiding waste or harm.
+
+Collective adaptation means that credible evidence from one discipline can affect a decision in another, and that the resulting decisions remain accountable to shared outcomes and constraints. It is not synonymous with consensus, increased autonomy or more activity.
+
+## 2. Two views of the same system
+
+![A reference path through eight activities, and a network of independent discipline loops sharing intent, evidence and decision rights.](./value-creation-loop.svg)
 
 **Problem → Hypothesis → Context → Agent Execution → Verification → Production → Observation → Learning → Problem**
 
-The eight activities give us a common vocabulary for discussing value creation through software. They are not eight departments, eight mandatory documents or eight steps of a workflow engine. Work is concurrent, evidence can arrive at any point, and several loops can run at once.
+The eight activities describe a common path for a software-mediated product hypothesis. They do not define eight teams, mandatory documents or a workflow engine. They are distinct from the concurrent learning loops of the participating disciplines.
 
-| Activity | What it contributes | Example evidence or output |
+| Activity | Contribution | Example evidence or output |
 |---|---|---|
-| Problem | An understanding of whose situation should improve and why it matters. | User research, observed friction, baseline, opportunity statement. |
-| Hypothesis | A falsifiable expectation about the effect of a proposed change. | Target population, expected outcome, measures, guardrails, uncertainties. |
-| Context | The information and boundaries needed to decide and act. | Domain knowledge, prior experiments, contracts, architecture, constraints. |
-| Agent Execution | Investigation and realization of a candidate solution, with bounded technical discretion. | Implementation or prototype, alternatives considered, decision trace. |
-| Verification | Evidence that the candidate satisfies the relevant requirements and is safe enough to proceed. | Independent checks, acceptance evidence, known limitations, residual risk. |
-| Production | Safe exposure of a change to the intended environment or population. | Release or experiment identity, exposure policy, monitoring and rollback plan. |
-| Observation | Collection and interpretation of what happened, including unintended effects. | Usage, qualitative feedback, outcome metrics, operational signals, data quality. |
-| Learning | Decisions informed by evidence and changes to the understanding or practices of participating teams. | Hypothesis retained, revised or rejected; new questions; validated local improvements. |
+| Problem | Understand whose situation should improve and why. | User research, baseline, opportunity statement. |
+| Hypothesis | Specify a testable expectation about an outcome. | Target population, expected effect, measures, constraints. |
+| Context | Make relevant intent, knowledge and boundaries available. | Domain knowledge, prior experiments, contracts, architecture. |
+| Agent Execution | Investigate and realize a candidate solution within authority. | Prototype or implementation, alternatives, decision trace. |
+| Verification | Establish whether the candidate meets its requirements. | Independent checks, acceptance evidence, limitations. |
+| Production | Expose and operate a change responsibly. | Release or exposure identity, monitoring, rollback conditions. |
+| Observation | Establish what happened and how confidently we know. | Usage, qualitative feedback, operational signals, uncertainty. |
+| Learning | Change beliefs, decisions or practices in light of evidence. | Retain, revise, reject, stop, or investigate further. |
 
-This is the main path for a software-mediated product experiment, not the only way to learn. Interviews, prototypes, offline tests or existing data may resolve a hypothesis without production code. Verification can send work back into execution; an engineering discovery can invalidate a product assumption; operational evidence can trigger an immediate rollback without waiting for a formal learning activity.
+Context is a continuing responsibility, not a package handed to engineering once. Learning happens throughout the path. A prototype or interview may resolve a hypothesis without production code; verification may change the design; an operational incident may trigger an immediate rollback. Several hypotheses may be in flight at once.
 
-## Independent responsibilities, shared outcomes
+In the second view, discovery, engineering, delivery and observation are ongoing activities with their own feedback cycles. Product and domain experts own objectives and product decisions; engineering owns technical choices within delegated authority; operations and assurance own their applicable safety responsibilities; research and analytics own the quality of their observations and analyses. Accountability for acting on evidence stays with the relevant decision owner.
 
-The distinction between disciplines matters more than any particular organizational chart.
+These are illustrative responsibilities, not an organizational prescription. One cross-functional team may cover all four activities, and specialist teams may contribute across them. Security, privacy and compliance are cross-cutting. Self-Steering Software Engineering remains independent: its execution, strategy and capability loops are not replaced by the larger value creation path.
 
-Product discovery and management own the understanding of customer needs, prioritization and the choice of outcomes worth pursuing. They are accountable for the product hypothesis, not for dictating every implementation detail. A technical feasibility finding or unexpected observation should be able to change their judgment.
+## 3. What changes in an agentic environment?
 
-Engineering owns the technical realization of that intent. Within agreed authority, it can question implementation plans, compare alternatives, reuse existing capabilities and avoid building what is unnecessary. Engineering needs access to the product rationale, and discovery needs access to engineering evidence. The existing self-steering framework already addresses the execution, strategy and capability loops of engineering; this project does not redefine them.
+None of the following failure modes requires AI. The hypothesis is that agents may change their frequency, cost or consequences in some settings.
 
-Delivery and operations own safe exposure, reliability and operational readiness within the organization's allocation of responsibility. Continuous delivery and site reliability practices already provide mature ideas for doing this. The team building the software may also be the team operating it; a platform team may provide capabilities without owning every release.
+| Failure mode | Why unequal acceleration or autonomy may matter | Observable signal |
+|---|---|---|
+| Context drift | Concurrent agent tasks continue from assumptions or constraints that have changed since they began. | Work proceeding against superseded intent; rework or invalid releases. |
+| Decision latency | Agents generate alternatives, findings or exceptions faster than an authorized human or team can decide. | Age of unresolved consequential findings; work blocked or proceeding without authority. |
+| Verification or learning backlog | More candidates are produced than can be independently checked, safely exposed or meaningfully evaluated. | Growing queues; older unresolved hypotheses; weak or missing outcome evidence. |
+| Interference | Concurrent changes affect the same users or dependencies before earlier effects are understood. | Contaminated comparisons, ambiguous attribution or conflicting deployments. |
+| Local optimization | Teams or agents are rewarded for throughput while shared outcomes, risk or maintenance costs deteriorate. | Rising output alongside stagnant outcomes, increased cost or degraded guardrails. |
 
-Product intelligence brings together quantitative and qualitative evidence about outcomes. Product, research, analytics and operations may contribute different observations. Learning is not delegated to analysts alone: the relevant decision owner interprets the evidence, records uncertainty and decides what should change.
+Uneven acceleration does not mean every discipline must run at the same speed. A reliability signal may need action in seconds, whereas a change to long-term user behavior may take months to evaluate. Faster learning in one area can be valuable without waiting for every other area. The problem is unmanaged dependencies between loops, not the existence of different timescales.
 
-Security, privacy, compliance and other assurance responsibilities cut across the loop rather than belong to a single stage. High-impact decisions remain with accountable humans under the applicable governance model.
+Consider a deliberately simple capacity example: engineering can prepare two comparable candidate changes per week, and outcome evaluation can resolve four. If engineering capacity rises to ten while evaluation stays at four, admitting ten changes a week into evaluation would add six unresolved changes each week, assuming comparable independent work and no other exits. If instead four are admitted and six are discarded, deferred or investigated through cheaper means, the queue need not grow. Real work differs in size, duration and dependence, so this is not a throughput forecast or a reason to stop unrelated useful work.
 
-These are illustrative responsibilities, not a recommendation to reorganize teams. A single cross-functional team can cover much of the loop; larger organizations may distribute it. The question is whether responsibility and feedback are clear, not whether the org chart matches the diagram.
+Autonomy adds another concern. An agent that makes a legitimate technical pivot may invalidate a product assumption or measurement plan outside its authority. Local permission to change an implementation does not confer permission to change the outcome, safety constraints or evaluation criteria.
 
-## The interfaces are the opportunity
+AI productivity itself must be measured rather than assumed. [DORA's 2025 research](https://research.google/pubs/dora-2025-state-of-ai-assisted-software-development-report/) describes AI as amplifying existing organizational capabilities and weaknesses. Conversely, a [2025 randomized study of experienced open-source developers](https://arxiv.org/abs/2507.09089) reported longer completion times with the AI tools tested in its particular setting. Neither establishes that implementation is now universally faster or that the mechanisms proposed here work.
 
-Specialization creates useful expertise. It also creates opportunities for intent and evidence to get lost. A work item that says only "add a notification" may travel quickly through engineering while leaving unanswered which behavior it is supposed to change, what side effects are acceptable, and how success will be assessed.
+## 4. Candidate coordination mechanisms
 
-The aim is not a new layer of centralized orchestration. It is to make the smallest useful set of information discoverable at the point of decision.
+A feedback loop is not closed merely because information was sent. Consequential evidence must reach someone authorized to interpret it and decide what to do, including deciding not to act. The decision and its reason should be discoverable where they affect other work.
 
-Four interfaces deserve particular attention:
+The following mechanisms are proposed interventions, not mandatory artifacts. Start with the cheapest existing tool or conversation that solves an observed problem.
 
-- **Discovery ↔ engineering:** share problem evidence, target outcomes, hypotheses, assumptions, relevant constraints and the expected means of learning. Return feasibility findings, simpler alternatives and invalidated assumptions, not just estimates and completion status.
-- **Engineering ↔ delivery and operations:** share the change, verification evidence, compatibility implications, exposure requirements, known risks and rollback conditions. Return operational constraints, incidents and production behavior early enough to affect design.
-- **Delivery ↔ observation:** link an exposure or release to the hypothesis and its measurement plan. Make it possible to distinguish who encountered the change, when and under what conditions, while respecting privacy and access controls.
-- **Observation ↔ decision owners:** communicate outcomes, uncertainty, unintended consequences and limits of attribution. Feed relevant evidence back into discovery, engineering or operations, with a recorded decision about what happens next.
+| Mechanism | Minimum useful behavior | Cost or failure risk |
+|---|---|---|
+| Discoverable, current intent | Link a hypothesis, constraints and their authoritative owner or version to work that depends on them. Surface material changes to affected active work. | More context, stale copies, excessive notifications, sensitive-data exposure. |
+| Distributed decision rights | Define who may continue, revise, halt or escalate; route a consequential finding to an accountable owner and record disposition. | Approval queues, ambiguous authority, unnecessary escalation. |
+| Hypothesis-to-outcome traceability | Connect intent, verification, exposure, outcome evidence and decision using existing artifact identifiers. Preserve revisions and uncertainty. | Documentation overhead, false certainty, duplicate records. |
+| Flow regulation | Inspect queues and overlapping exposures; limit or sequence dependent work when credible evaluation or assurance becomes the constraint. | Unnecessary throttling, idle capacity, gaming limits, delaying urgent fixes. |
 
-These exchanges are bidirectional. A short decision record in an existing issue, experiment registry, release record or research repository may be enough. Useful information need not be replicated into a single repository, and sensitive information should not be placed in an agent's context merely because it exists.
+The interfaces are bidirectional. Product shares the problem and intended outcome; engineering returns feasibility and technical discoveries. Operations shares exposure constraints, incident evidence and rollback decisions. Analytics shares measurement limitations before implementation as well as outcome evidence afterward. Relevant decision owners respond to findings rather than simply acknowledging that a report exists.
 
-One lightweight experiment record might connect a problem, a hypothesis, its owner, success and guardrail measures, the relevant change and exposure, the evidence collected and the resulting decision. The identifiers matter more than the storage format: they allow a reader to follow why the work happened and what was learned.
+For active agent tasks, a useful starting point is a reference to current intent and constraints, checked before consequential actions. If a governing assumption is superseded, the affected task can pause, revalidate or escalate according to its authority. Version identifiers and notifications alone do not guarantee discovery or compliance. Hard security and release boundaries still need enforceable controls, not only prompt instructions.
 
-## Different kinds of evidence and learning
+Flow regulation does not mean a global cap on all work. A team can perform research, improve infrastructure, address safety defects or pursue independent hypotheses while an experiment matures. The relevant limit concerns work that depends on the same scarce capability, unresolved assumption or interacting exposure. Use the local decision owner to resolve ordinary scheduling choices and escalate only genuine cross-boundary conflicts.
 
-A successful build, a safe rollout and an improvement in user outcomes establish different things. Passing functional tests does not establish customer value. A favorable product metric does not prove architectural soundness. The absence of incidents during a small rollout does not prove a change is universally safe.
+No central orchestrator is assumed. Existing issues, research summaries, decision records, PRs, releases and experiment registries can serve as the connections. Access to a reference does not authorize access to its contents. A conversation may be the right interface for ambiguous, high-stakes or novel decisions; only the consequential outcome needs a durable record.
 
-Product learning updates beliefs about needs, opportunities and solutions. Engineering learning updates technical strategy and the engineering environment. Operational learning updates how software is delivered and operated. Organizational learning updates how decisions, knowledge and responsibilities are coordinated across disciplines.
+## 5. Related work and the research boundary
 
-Each discipline can have its own internal feedback loops and evidence standards. For instance, Self-Steering Software Engineering proposes testing changes to repository instructions or discovery mechanisms on unfamiliar tasks before treating them as a capability improvement. The larger value creation loop does not replace that evaluation with product metrics.
+The underlying principles have substantial prior art. The following is a selective starting point, not a systematic literature review or a claim of novelty.
 
-Cross-disciplinary improvements need evaluation too. If a new handoff template appears to reduce ambiguity but increases lead time and makes no difference to outcomes, it may be procedural debt rather than an improvement. Retain coordination mechanisms only while their benefit justifies their cost.
+| Work | What it already addresses | Relationship to this research |
+|---|---|---|
+| [HYPEX — Holmström Olsson & Bosch (2014)](https://doi.org/10.1007/978-3-319-11283-1_13) | Shorter customer feedback through feature experiments and data-informed product development. | Direct predecessor to the hypothesis-to-observation path. |
+| [RIGHT — Fagerholm et al. (2017)](https://doi.org/10.1016/j.jss.2016.03.034) | Continuous experimentation linked to business strategy, software development, instrumentation and decisions; informed by two startup cases. | Close overlap with the end-to-end model and its infrastructure. |
+| [Evidence-Based Management Guide (2024)](https://www.scrum.org/resources/online-evidence-based-management-guide) | Outcome-oriented goals, experiments and adaptation at multiple levels. | Established approach to outcome and investment decisions. |
+| [Team Topologies — team interaction modeling](https://teamtopologies.com/key-concepts-content/team-interaction-modeling-with-team-topologies) | Team boundaries and different forms of interaction to support flow. | Complementary lens for choosing collaboration rather than adding permanent coordination. |
+| [DORA 2025 State of AI-assisted Software Development](https://research.google/pubs/dora-2025-state-of-ai-assisted-software-development-report/) | Evidence relating AI use to organizational capabilities and performance. | Motivation for testing the system-level effects of AI, not validation of this model. |
+| [Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering) | Bounded technical reassessment, independent verification and cumulative engineering capability. | A complementary model within engineering, not a framework to extend here. |
 
-## A worked example: a stalled onboarding journey
+Continuous discovery, Lean Startup, DevOps, site reliability engineering, organizational learning, systems thinking and flow management provide further relevant foundations. The distinction being investigated is the interaction between uneven changes in local capability and cross-disciplinary coordination. We do not claim that these predecessors lack feedback, autonomy, interfaces or flow controls.
 
-Imagine a product where many new users abandon onboarding before completing a verification step. The following is illustrative, not reported evidence.
+A worthwhile result might be a narrower extension to existing continuous experimentation practices rather than a new named framework. If established practices already address the observed failures at lower cost, they should be preferred.
 
-Discovery investigates which users are affected, why they struggle, and whether the step is necessary. The product team hypothesizes that allowing users to resume interrupted verification will increase completion without weakening identity assurance. It specifies a target cohort, a baseline, an outcome measure and guardrails for security, support burden and latency.
+## 6. Different evidence, different learning
 
-Engineering receives this intent and the relevant domain constraints. It finds that an existing resumable workflow can meet the requirement without a new subsystem. Under its delegated authority, it investigates the alternative and verifies it against independently derived acceptance and security checks. If the existing mechanism cannot preserve identity guarantees, it escalates rather than weakening them.
+A verified implementation, a safe release and an improved user outcome establish different things. Passing tests does not establish value. A favorable product measure does not establish maintainability. No observed incident does not establish universal safety.
 
-Delivery and operations expose the change to an appropriately selected cohort, with a plan for monitoring and reversal. Observation includes completion, exposure quality, verification failures, support feedback and operational behavior. Where feasible and ethical, a controlled experiment helps distinguish the effect of the change from background variation; a comparison of before and after alone is weaker evidence.
+Product learning updates beliefs about needs and solutions. Engineering learning updates technical plans and the engineering environment. Operational learning improves safe delivery and service behavior. Cross-disciplinary learning changes how intent, evidence and authority move between these responsibilities.
 
-Suppose completion improves, but support reports reveal that users still misunderstand the purpose of verification. The product decision may be to retain the change while investigating a new hypothesis about communication. Engineering may separately conclude that the existing workflow should be easier to discover. Operations may identify an improvement to release monitoring. None of these decisions follows automatically from the others.
+The latter is the object of this research. For example, if analytics repeatedly cannot attribute outcomes to a release, investigate the interface between exposure and observation rather than mandate a new reporting process across the organization. Evaluate whether a small improvement to exposure traceability helps in future initiatives without adding disproportionate overhead.
 
-The outcome is not simply a delivered feature. It is a better-informed next decision, with engineering and operational learning retained where they belong.
+See [How Adaptive Value Creation Works](./how-it-works.md) for a hypothetical onboarding initiative and an example of how competing changes and stale assumptions can disrupt the feedback loop.
 
-## How to investigate the idea
+## 7. Testable propositions
 
-A small field study would be a more useful next step than building an all-encompassing platform.
+These propositions turn the research direction into questions that can be supported, contradicted or narrowed by evidence. None is a proven causal claim.
 
-Choose a real cross-functional product initiative with an observable outcome and trace the current flow of intent and evidence. Establish a baseline for the time from problem identification to an informed decision, the quality of evidence, avoidable rework, and total effort. Map where decisions stall, assumptions are lost or measurements are unavailable.
+| Proposition | Suggested comparison and outcome | Evidence against or boundary condition |
+|---|---|---|
+| P1: Uneven acceleration increases unresolved work at a dependent constraint when intake is unchanged. | Track actual implementation capacity, queue age and work in progress before and after adoption; compare changes with different dependencies. | No persistent queue or loss of decision quality despite measured acceleration and unchanged intake; spare capacity or reduced demand may explain it. |
+| P2: Current, discoverable intent reduces cross-boundary rework on delegated tasks. | Compare comparable tasks with existing practice versus authoritative intent links and material-change notifications; track stale-assumption incidents and total effort. | No meaningful decrease, or interruptions and context costs offset the benefit. |
+| P3: Explicit authority and disposition of material findings reduce decision latency. | Introduce bounded escalation and record when findings reach an owner, receive a decision and are acted on; track unnecessary escalations. | Decisions are no faster or become worse; added approval work offsets gains. |
+| P4: Linked hypothesis and exposure records increase the fraction of initiatives with credible outcome-informed decisions. | Compare comparable initiatives with and without minimal links; independently assess evidence quality and resulting decisions, including no-build outcomes. | More links and reporting but no improvement in credible evidence or decision quality. |
+| P5: Selective limits on dependent work improve learning flow when evaluation is constrained. | Compare similar exposure groups or time periods using existing controls versus explicit queue or interference limits; track time to decision, outcomes, safety and total cost. | Limits slow useful independent work, reduce valuable experiments or fail to improve interpretation. |
 
-Introduce one narrowly scoped improvement at a time: for example, linking a product hypothesis and its guardrails to the engineering task, or making experiment exposure traceable to production observations. Compare similar initiatives or historical baselines where reasonable. Record differences in task difficulty, model capability, team composition and other confounders. Track adverse effects as well as improvement.
+## 8. How to investigate the idea
 
-Possible measures include:
+Begin with a real initiative and a known failure at one interface, not a wholesale reorganization. Establish the current path from intent to decision; include initiatives that never reach production. Identify where evidence or authority was missing, where queues formed, and what it cost.
 
-- Time from a problem being identified to a decision informed by credible evidence, including decisions not to build.
-- Proportion of changes for which intended outcomes and guardrails can actually be evaluated.
-- Rework caused by missing context or unresolved cross-team assumptions.
-- Product outcomes and operational guardrails, alongside engineering complexity and quality.
-- Total effort and cost, including research, investigation, compute, coordination and maintenance.
+Select one intervention with an accountable owner and agree in advance on what improvement would justify its cost, which guardrails must hold, and when to stop or remove it. Compare similar work or use a staggered introduction where feasible. Record changes in models, task mix, staffing, demand and infrastructure; a before-and-after comparison alone cannot isolate causality. Stronger designs should be used when the question and context justify them.
 
-These are candidate diagnostic measures, not a universal scorecard. They should not become quotas: a team could game evidence coverage by choosing trivial hypotheses or shorten learning time by ignoring slower outcomes.
+Candidate measures are:
+
+- Time from identified problem to an evidence-informed decision (including decisions not to build).
+- Age and volume of work awaiting verification, exposure, evidence or decision; distinguish waiting time from active work.
+- Frequency and cost of rework attributable to stale or missing cross-team information.
+- Share of initiatives with interpretable outcome and guardrail evidence; quality of decisions assessed independently where practical.
+- Shared outcomes, risk, total human and compute effort, and coordination or maintenance overhead.
+
+Measures are diagnostic, not universal targets. Shorter decision time is not better if important evidence is ignored. Less escalation is not better if unauthorized decisions increase. An intervention should be retained only where its benefits justify its cost and relevant risks remain acceptable.
+
+Small, tightly integrated teams with rich shared context may already have effective interfaces. Where there is little delegated autonomy, no meaningful bottleneck or no overlapping dependency, the added mechanisms may be unnecessary. Do not add them for maturity points.
 
 ## Open questions
 
-- Under what conditions does faster engineering shift the limiting constraint elsewhere, and how can teams detect the shift?
-- Which interfaces benefit most from making intent and evidence accessible to agents? Which need human conversation?
-- How can teams share context across boundaries without copying sensitive information or treating uncertain findings as facts?
-- How do local optimization, competing objectives and external dependencies affect shared outcomes?
-- What is the smallest amount of coordination that preserves autonomy, safety and useful feedback?
-- How can organizations demonstrate that lessons transfer to new initiatives rather than simply accumulating process rules?
+- Which forms of uneven acceleration and autonomy actually create measurable coordination failures?
+- Which evidence must propagate immediately, and which can wait for a planned decision?
+- How should decision owners resolve competing objectives when no single shared metric captures the trade-off?
+- How can organizations maintain credible evidence when several agents or experiments affect the same context?
+- Which improvements transfer across initiatives, and which are expensive local fixes?
+- When are existing continuous experimentation and team-interaction practices sufficient without modification?
 
-Adaptive value creation is a research direction. Existing disciplines and frameworks provide substantial starting points; this proposal needs field experience and counterexamples, not just a persuasive diagram.
+Adaptive value creation is an early research direction. Its value will depend on field experience, comparison with prior work and counterexamples—not the number of mechanisms proposed.
 
-The aim is not one self-steering system that owns everything. It is an organization in which teams can exercise judgment within their responsibilities, exchange evidence without unnecessary friction, and collectively change course when experience warrants it.
+The aim is not one self-steering system that owns everything. It is to discover when independent learning systems can turn local capability improvements into better collective outcomes.

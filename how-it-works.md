@@ -4,7 +4,7 @@
 
 A product team can understand its users, engineering can ship high-quality software, operations can maintain reliability, and analytics can produce accurate reports—yet the organization may still struggle to learn whether it is creating value.
 
-The difficulty often lies between the disciplines: a product assumption becomes an implementation requirement, a technical discovery never reaches the person who made the assumption, or a release cannot be linked to its intended outcome.
+The difficulty often lies between the disciplines: a product assumption becomes an implementation requirement, a technical discovery never reaches the person who made the assumption, or a release cannot be linked to its intended outcome. If implementation accelerates while decisions and outcome evaluation do not, these failures may become more costly. This walkthrough examines the interfaces rather than assuming that AI always accelerates work.
 
 [Adaptive value creation](./adaptive-value-creation.md) explores how to close those gaps without creating a new centralized process or replacing the disciplines involved.
 
@@ -30,9 +30,10 @@ Before implementation, product, analytics, security and operations agree on:
 
 - The eligible population: new users beginning the supported verification flow.
 - The primary outcome: the proportion of eligible users completing onboarding within seven days of starting verification.
-- An illustrative target: a five-percentage-point improvement relative to the control group.
+- An illustrative planning target: a five-percentage-point improvement relative to the control group; it is not a binding minimum for adoption.
 - Guardrails: existing identity-assurance requirements remain binding; monitor verification failures, support burden and latency against agreed tolerances.
 - The evaluation: where appropriate, randomize eligible users before exposure, keep assignment stable, include all assigned users in the comparison, and allow the full seven-day outcome window to mature. Analytics determines the sample size and stopping rules from the baseline, desired precision and practical constraints before the test begins.
+- An illustrative decision rule agreed before exposure: retain the change with monitoring if the estimated improvement is at least five points, its planned 95% confidence interval excludes zero on the positive side, the comparison is interpretable, binding requirements are satisfied, and observed guardrails remain within their agreed tolerances. Otherwise, investigate uncertainty or revise or stop the change; safety breaches trigger protective action regardless of effect estimates. This is an example of a policy, not a general statistical or security standard.
 
 The product owner is accountable for the hypothesis. Security owns its binding requirements, and analytics owns the evaluation method. The proposed solution is not a commitment to a specific architecture.
 
@@ -54,7 +55,7 @@ This is where [Self-Steering Software Engineering](https://github.com/grove/self
 
 An investigation reveals that users cannot resume indefinitely because verification sessions expire. Engineering reports the constraint, alternatives and supporting evidence to discovery rather than silently narrowing the feature.
 
-Product and security clarify that the intended experience is resuming within an approved session lifetime; expired sessions require a fresh verification. Discovery checks whether this still addresses the observed problem. The hypothesis and acceptance criteria are revised together before further investment.
+Product and security clarify that the intended experience is resuming within an approved session lifetime; expired sessions require a fresh verification. Discovery checks whether this still addresses the observed problem. The hypothesis and acceptance criteria are revised together before further investment. The product owner updates the authoritative hypothesis record, links the session-lifetime decision and flags the change to affected work. A parallel agent preparing resume-related changes must recheck that version before integration; it cannot assume its earlier context is still valid. Only the affected work needs to be interrupted.
 
 ### Verification — establish what the change proves
 
@@ -73,6 +74,14 @@ Before the measured experiment starts, analytics and operations confirm that ass
 If a binding guardrail is breached, the authorized operator can halt exposure immediately. Product approval is not required to take a pre-authorized protective action. The incident, affected cohorts and timing are reported back to analytics and engineering.
 
 The release is not the end of the work. It creates the conditions for learning.
+
+#### A competing change tests the interfaces
+
+While the experiment is running, another team's agent-assisted work on a redesigned verification screen becomes ready for exposure. Its product owner wants to meet a launch commitment; analytics warns that the two changes would affect the same eligible users and that the current design cannot distinguish their effects reliably.
+
+This is not a request for engineering to slow down globally. The conflict concerns overlapping exposure and evidence. The two product owners and the authorized release owner compare options: run a separately designed factorial experiment if volume and assurance permit, isolate the populations, or sequence the releases. In this scenario they agree to keep the new screen behind its flag until the first experiment's enrollment and outcome window are complete. The decision, impacted work, owner and review trigger are recorded in the existing experiment entries. If the owners cannot agree, the portfolio decision owner resolves the trade-off against shared outcomes and constraints. Urgent safety fixes retain their separate protective authority; any resulting interference must be recorded.
+
+The delayed release has a real opportunity cost. This choice would be wrong if credible independent exposure were cheap or if the second change addressed an urgent problem. The purpose is to regulate dependent work against learning capacity, not to establish a universal limit on concurrency.
 
 ### Observation — distinguish an outcome from an explanation
 
@@ -93,7 +102,7 @@ Analytics communicates the effect estimate, uncertainty, data limitations and qu
 
 ### Learning — make decisions and distribute the lessons
 
-Product and the relevant decision owners review the evidence. Given the positive effect, acceptable observed guardrails and agreed decision criteria, they decide to retain the resumable flow with continued monitoring. If a minimum five-point effect had been a binding adoption criterion, the example evidence would not yet establish it.
+Product and the relevant decision owners review the evidence against the pre-agreed rule. The illustrative estimate is six points, the confidence interval is entirely positive, and the stated assurance, measurement and guardrail conditions hold, so they decide to retain the resumable flow with continued monitoring. They do not claim the true effect is at least five points. The release owner and the other product team now revisit the delayed screen experiment with the updated baseline and exposure conditions.
 
 Discovery opens a new question about how users understand identity verification. It may be investigated through interviews or a prototype before any further software work.
 
@@ -116,7 +125,7 @@ The important exchanges were not status updates. They changed what someone could
 | Operations ↔ analytics | Exposure history, flag state, interruptions and rollback information | Determine whether the experiment remains interpretable. |
 | Observation ↔ decision owners | Effect estimate, uncertainty, guardrails, qualitative findings | Retain, revise, stop or investigate further. |
 
-No central orchestrator decided every action. Each discipline contributed evidence and exercised its authority. Feedback moved backward and sideways as well as forward.
+No central orchestrator decided every action. Each discipline contributed evidence and exercised its authority. Feedback moved backward and sideways as well as forward. In the competing-change case, analytics provided the warning, the accountable owners resolved the exposure trade-off, and the affected team received a disposition. A warning without that decision would have left the loop open.
 
 ## 3. A lightweight hypothesis-to-outcome record
 
@@ -125,18 +134,19 @@ Most of the required artifacts already exist. The missing piece may simply be a 
 For the example, a product issue or experiment entry could contain a small index:
 
 ```text
-Hypothesis: ONB-17 (illustrative identifier)
+Hypothesis: ONB-17, revision 2 (illustrative identifier)
 Owner: Product owner, onboarding
+Supersedes: revision 1; approved session lifetime clarified
 Problem: Interrupted users abandon identity verification
 Evidence: Baseline analysis; redacted discovery summary
 
 Expected outcome: Higher seven-day completion
-Evaluation: Assigned cohort, control, analysis and stopping plan
+Evaluation: Assigned cohort, control, analysis, decision and stopping plan
 Constraints: Identity assurance; support and latency guardrails
 
 Implementation: Engineering issue and PR links
 Verification: Acceptance, assurance and measurement evidence
-Exposure: Release and experiment record
+Exposure: Release and experiment record; conflicting exposure decision
 Observation: Outcome analysis and research findings
 
 Decision: Retain with monitoring; investigate user understanding
@@ -172,7 +182,7 @@ A minimal adoption experiment needs no new platform:
 4. Record consequential changes of course and why they happened, using existing issues, PRs, releases and research records.
 5. Review outcome evidence with decision owners. Separately examine where the interfaces helped, failed or added avoidable overhead.
 
-Compare against how similar initiatives previously worked. Useful observations include missing or invalid measurement plans, avoidable rework due to lost context, time to an evidence-informed decision, total coordination cost, and whether important findings reached someone empowered to act. A single example cannot demonstrate a general causal improvement.
+Compare against how similar initiatives previously worked, and agree in advance what benefit would justify keeping the intervention. Useful observations include missing or invalid measurement plans, avoidable rework due to lost context, time to an evidence-informed decision, age of unresolved findings and dependent work, total coordination cost, and whether important findings reached someone empowered to act. A single example cannot demonstrate a general causal improvement. The [foundational essay](./adaptive-value-creation.md#7-testable-propositions) gives candidate propositions and conditions under which the mechanisms may fail.
 
 Only introduce additional tooling or procedures when recurring friction warrants the investment. If a short conversation resolves an ambiguity more effectively than a standardized handoff, have the conversation and record the consequential decision.
 
