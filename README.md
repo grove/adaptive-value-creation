@@ -36,6 +36,8 @@ The starting point is to connect existing approaches rather than invent a single
 
 Self-Steering Software Engineering remains an independent framework. This project explores the interfaces between it and the other disciplines, including how product intent and evidence reach engineering and how engineering discoveries inform product decisions.
 
+[Compounding Engineering](https://github.com/grove/compounding-engineering) is a complementary collection about the economics of developing capabilities: which recurring work or dependencies can disappear, and whether earlier investments make different capabilities easier to develop. It already addresses many of the organizational questions raised here. We draw on that work rather than recreate its methods; our narrower concern is what happens at the interfaces between disciplines.
+
 ## What is the research contribution?
 
 Closing the customer feedback loop and organizing around value are established ideas, not inventions of this project. [HYPEX](https://doi.org/10.1007/978-3-319-11283-1_13) and [RIGHT](https://doi.org/10.1016/j.jss.2016.03.034) are especially close predecessors in continuous experimentation. [Evidence-Based Management](https://www.scrum.org/resources/online-evidence-based-management-guide) and [Team Topologies](https://teamtopologies.com/key-concepts-content/team-interaction-modeling-with-team-topologies) provide complementary perspectives on outcomes and team interaction.
@@ -45,7 +47,9 @@ Our proposed focus is the **coordination of asynchronous learning loops under un
 - Discoverable intent with a way to identify consequential changes and stale assumptions.
 - Explicit local decision authority, escalation and acknowledgment of material evidence.
 - Traceability from hypotheses to outcomes, with independent standards of evidence.
-- Regulation of work in progress when verification, exposure or learning capacity becomes a constraint.
+- Regulation of work in progress when verification, exposure or learning capacity becomes a constraint; redesign or remove a recurring dependency where doing so is safer or more economical.
+
+An additional research question is whether capability investments in one discipline can make a different capability easier to develop in another. Reuse and accumulated knowledge are valuable but do not, by themselves, establish compounding. See the [foundational essay's discussion of capability inheritance](./adaptive-value-creation.md#capability-inheritance-across-disciplines).
 
 These mechanisms are hypotheses to test, not requirements to impose. The [foundational essay](./adaptive-value-creation.md) explains the prior work, mechanisms, expected costs and ways to test them.
 
@@ -55,14 +59,14 @@ These mechanisms are hypotheses to test, not requirements to impose. The [founda
 - Explicit, discoverable intent, constraints and evidence rather than task-only handoffs.
 - Feedback as early as it is useful, not only after release; consequential evidence reaches someone authorized to act.
 - Human accountability for objectives, binding constraints and consequential decisions.
-- Learning within each discipline and across their interfaces.
+- Learning within each discipline and across their interfaces; question whether recurring coordination is necessary before optimizing it.
 - Evidence over activity metrics; mechanisms should earn their maintenance cost.
 
 ## Read more
 
-[**How Adaptive Value Creation Works**](./how-it-works.md) follows a hypothetical onboarding initiative through the full loop, showing how teams exchange intent and evidence, revise decisions and connect existing artifacts without central orchestration.
+[**How Adaptive Value Creation Works**](./how-it-works.md) follows a hypothetical onboarding initiative through the full loop and into a subsequent capability investment, showing how teams exchange evidence, revise decisions and test what earlier work makes possible.
 
-[**Adaptive value creation — from faster execution to faster learning**](./adaptive-value-creation.md) is the foundational essay. It describes the responsibilities, interfaces, decision boundaries, a worked example and an initial empirical research agenda.
+[**Adaptive value creation — collective adaptation when local capabilities change at different rates**](./adaptive-value-creation.md) is the foundational essay. It describes the responsibilities, interfaces, coordination mechanisms and empirical research agenda.
 
 ## Status
 
