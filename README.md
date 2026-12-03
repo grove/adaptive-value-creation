@@ -45,6 +45,8 @@ Self-Steering Software Engineering remains an independent framework. This projec
 
 ## Read more
 
+[**How Adaptive Value Creation Works**](./how-it-works.md) follows a hypothetical onboarding initiative through the full loop, showing how teams exchange intent and evidence, revise decisions and connect existing artifacts without central orchestration.
+
 [**Adaptive value creation — from faster execution to faster learning**](./adaptive-value-creation.md) is the foundational essay. It describes the responsibilities, interfaces, decision boundaries, a worked example and an initial empirical research agenda.
 
 ## Status
