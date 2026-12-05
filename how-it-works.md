@@ -51,11 +51,13 @@ This is a feedback path from observation into context and design, before any rel
 
 The initial idea was to build a new resume mechanism. A coding agent discovers an existing resumable workflow that might satisfy the need with less duplication. Engineering investigates whether the existing mechanism can preserve identity assurance, including session expiration and isolation between users.
 
-This is where [Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering) applies. Engineering owns its execution, technical strategy and capability loops. The product hypothesis does not prescribe the implementation, and the agent cannot relax binding security requirements.
+This is where [Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering) applies. Engineering owns its execution, technical strategy and capability loops. The product hypothesis does not prescribe the implementation, and the agent cannot relax binding security requirements. [Adaptive Agentic Software Engineering](https://github.com/grove/adaptive-agentic-software-engineering) complements that technical judgment with a recoverable engineering outcome: the owning issue links to the authoritative hypothesis, applicable security decisions, current revision, open work and remaining verification. Another worker can continue without the original conversation.
 
 An investigation reveals that users cannot resume indefinitely because verification sessions expire. Engineering reports the constraint, alternatives and supporting evidence to discovery rather than silently narrowing the feature.
 
 Product and security clarify that the intended experience is resuming within an approved session lifetime; expired sessions require a fresh verification. Discovery checks whether this still addresses the observed problem. The hypothesis and acceptance criteria are revised together before further investment. The product owner updates the authoritative hypothesis record, links the session-lifetime decision and flags the change to affected work. A parallel agent preparing resume-related changes must recheck that version before integration; it cannot assume its earlier context is still valid. Only the affected work needs to be interrupted.
+
+Suppose a coding session ended just before product and security revised the session-lifetime decision. On resumption, its successor checks the current hypothesis and the affected work against the saved state. The original acceptance case for indefinite resumption is no longer the governing contract; the authorized replacement and its independent expectations must be identified. Existing evidence can be reused only where its scope is unaffected. The agent records which checks need repeating and continues authorized work that does not depend on the unresolved decision. If the revised security rule is unavailable, the affected change remains blocked. This is recoverability across a changing interface, not an automatic grant of permission.
 
 ### Verification — establish what the change proves
 
@@ -111,6 +113,45 @@ Engineering separately considers whether the existing workflow should be easier 
 These are local learning decisions, not automatic organization-wide rules. A workflow improvement should be retained only if its evidence justifies the cost of maintaining it.
 
 The loop closes with an informed decision and a better-defined next problem—not merely a completed ticket.
+
+### Try one interface improvement
+
+The onboarding example is hypothetical. To try the approach on real work,
+start with one observed problem at an existing interface rather than a new
+organization-wide workflow. For example, if engineering repeatedly receives
+outdated experiment assumptions, first find out why the existing links or
+conversations are not enough. Use the following as a starting prompt for a
+coding agent with access only to the records it is authorized to inspect:
+
+```text
+Assess one recent interface problem in this project.
+Trace the intended outcome, current authoritative hypothesis or decision,
+affected engineering work, and available verification and outcome evidence.
+Identify who owns the decision and which information was stale or missing.
+Compare keeping the current workflow with the smallest local improvement.
+Keep the assessment read-only; do not change product commitments, access,
+assurance, external records or release conditions.
+Propose a bounded trial, an owner, and a way to test it on different ordinary
+work without telling the next worker the expected diagnosis.
+```
+
+If the relevant owners authorize a change, adapt the existing project
+instructions, issue links or check rather than introducing another tracker.
+For instance, link the active issue to the versioned hypothesis and use the
+normal integration procedure to recheck its applicability. Test a fresh
+worker's ordinary task with a changed hypothesis and another with no change.
+Inspect whether the worker discovers the authoritative decision, routes a
+material conflict to its owner and avoids needless interruptions. Preserve
+existing release and security controls. Count work shifted to discovery or
+analytics, not just engineering time saved. If the current process works or
+the intervention creates more cost than benefit, retain the baseline.
+
+The [AASE adoption guide](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/adoption/README.md)
+develops the local adoption procedure; the
+[research propositions](./adaptive-value-creation.md#7-testable-propositions)
+explain the cross-disciplinary questions. A successful local test is not
+evidence of a better customer outcome. Evaluate the latter through the
+appropriate product and operational evidence.
 
 ### Follow the next investment — can the work change?
 

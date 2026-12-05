@@ -88,6 +88,36 @@ Flow regulation does not mean a global cap on all work. A team can perform resea
 
 No central orchestrator is assumed. Existing issues, research summaries, decision records, PRs, releases and experiment registries can serve as the connections. Access to a reference does not authorize access to its contents. A conversation may be the right interface for ambiguous, high-stakes or novel decisions; only the consequential outcome needs a durable record.
 
+### Recover work without recovering stale assumptions
+
+An engineering worker may recover its task, branch and tests perfectly while
+the hypothesis that authorized the work has changed. [Adaptive Agentic Software
+Engineering](https://github.com/grove/adaptive-agentic-software-engineering/blob/d8e299f8330038265158f4f85b9cdfc9a0df5773/methodology/README.md)
+(AASE) develops the local discipline of recoverable outcomes and bounded
+adaptation. Across a disciplinary boundary, the useful connection is the
+authoritative intent and constraints, the affected work, the decision owner
+and the outstanding evidence, not a copy of the engineering plan in another
+team's tracker.
+
+When a consequential finding changes a commitment, record the revised intent
+and its applicability, route the change to the owners of affected work, and
+establish which earlier evidence remains valid. A worker returning after an
+interruption should reconcile its state against the current commitment before
+resuming dependent work. If applicability or authority cannot be established,
+hold the affected decision or action, not all unrelated work. A notification
+does not prove that the receiver has reconciled the change. For material
+decisions, look for a disposition or an observed change to the dependent work.
+Use existing permissions and records rather than distributing restricted
+customer or operational data to every agent.
+
+Product owns the decision to revise its hypothesis or abandon the investment;
+security, operations and other owners retain their binding constraints and
+authority. Engineering can independently choose a better technical path
+inside its mandate. Where a finding challenges the mandate itself, engineering
+returns the evidence, alternatives and decision needed rather than silently
+changing acceptance. A justified decision not to build can be a useful
+outcome of the value loop without being misreported as completed implementation.
+
 ### Does the dependency still need to exist?
 
 Better coordination is not always the right intervention. [Compounding Engineering](https://grove.github.io/compounding-engineering/foundations.html) distinguishes making existing work faster, automating a repeated procedure, and transforming work by removing the need for that procedure. This distinction applies directly to cross-disciplinary interfaces.
@@ -113,6 +143,7 @@ The underlying principles have substantial prior art. The following is a selecti
 | [Team Topologies — team interaction modeling](https://teamtopologies.com/key-concepts-content/team-interaction-modeling-with-team-topologies) | Team boundaries and different forms of interaction to support flow. | Complementary lens for choosing collaboration rather than adding permanent coordination. |
 | [DORA 2025 State of AI-assisted Software Development](https://research.google/pubs/dora-2025-state-of-ai-assisted-software-development-report/) | Evidence relating AI use to organizational capabilities and performance. | Motivation for testing the system-level effects of AI, not validation of this model. |
 | [Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering) | Bounded technical reassessment, independent verification and cumulative engineering capability. | A complementary model within engineering, not a framework to extend here. |
+| [Adaptive Agentic Software Engineering](https://github.com/grove/adaptive-agentic-software-engineering) | Authorized outcomes, recoverable ownership, independent assurance and project-native adoption. | A complementary operating method inside engineering; this research investigates how its commitments and evidence meet other disciplines' decisions. |
 | [Compounding Engineering](https://github.com/grove/compounding-engineering) | Capability investment, workflow transformation, coordination avoidance, learning and compounding. | Direct overlap with dependency redesign and capability economics; we borrow its distinctions and evaluation methods, focusing on inheritance and decisions across disciplines. |
 
 Continuous discovery, Lean Startup, DevOps, site reliability engineering, organizational learning, systems thinking and flow management provide further relevant foundations. The distinction being investigated is the interaction between uneven changes in local capability and cross-disciplinary coordination. We do not claim that these predecessors lack feedback, autonomy, interfaces or flow controls.
@@ -168,6 +199,28 @@ These propositions turn the research direction into questions that can be suppor
 Begin with a real initiative and a known failure at one interface, not a wholesale reorganization. Establish the current path from intent to decision; include initiatives that never reach production. Identify where evidence or authority was missing, where queues formed, and what it cost.
 
 Select one intervention with an accountable owner and agree in advance on what improvement would justify its cost, which guardrails must hold, and when to stop or remove it. Compare similar work or use a staggered introduction where feasible. Record changes in models, task mix, staffing, demand and infrastructure; a before-and-after comparison alone cannot isolate causality. Stronger designs should be used when the question and context justify them.
+
+For a stale-intent or handoff problem, compare the smallest change to the
+receiving workflow with existing practice. A fresh worker given an ordinary
+task should be able to discover the current hypothesis, identify the relevant
+authority and reconcile an in-flight change without being told what to look
+for. Include a routine task with no change to intent, a consequential change
+made while work is paused, and a case requiring a legitimate decision from
+another discipline. Assess whether stale work is avoided, relevant evidence
+reaches its owner, unaffected work continues and required assurance is
+preserved. Count false alerts, waiting and review effort. If the client
+cannot exercise resumption or independent use, report that boundary.
+
+[AASE's research protocol](https://github.com/grove/adaptive-agentic-software-engineering/blob/main/research/README.md)
+provides controls for local practice comparisons; the proposed
+[second-capability pilot](https://grove.github.io/engineering-that-compounds/research/second-capability.html)
+provides a comparison for later capability development. Test the interface
+effect separately from local engineering improvement. A faster implementation
+or a successful recovery may support a local claim but does not establish a
+better shared outcome. Follow the relevant product, operational or business
+decision and its evidence, including no-build outcomes, before making that
+larger claim. The comparison is a proposed research design, not a reported
+result.
 
 Candidate measures are:
 
