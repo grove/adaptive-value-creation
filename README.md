@@ -30,11 +30,13 @@ Context and learning are continuous as well as named activities. The upper part 
 The starting point is to connect existing approaches rather than invent a single methodology that replaces them.
 
 - **Discovery and hypothesis formation:** continuous discovery, user research and hypothesis-driven product development.
-- **Engineering:** [Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering), which explores bounded technical judgment, independent verification and cumulative engineering capability.
+- **Engineering:** [Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering) explores bounded technical judgment, independent verification and cumulative engineering capability. [Adaptive Agentic Software Engineering](https://github.com/grove/adaptive-agentic-software-engineering) (AASE) offers a complementary reference methodology for delivering, verifying, recovering and adapting authorized engineering outcomes.
 - **Delivery and operations:** continuous delivery, DevOps and site reliability engineering.
 - **Observation and learning:** product analytics, qualitative research, experimentation and organizational learning.
 
-Self-Steering Software Engineering remains an independent framework. This project explores the interfaces between it and the other disciplines, including how product intent and evidence reach engineering and how engineering discoveries inform product decisions.
+Both engineering approaches remain independent. This project explores the interfaces between them and the other disciplines: how product intent and evidence reach engineering, how engineering discoveries inform product decisions, and how changes to those decisions reach active work. Engineering acceptance, authorized exposure and evidence of improved user outcomes are distinct. AVC does not prescribe the local engineering workflow.
+
+The [interface adoption exercise](./how-it-works.md#try-one-interface-improvement) uses AASE's project-native adoption approach to test one small improvement on ordinary work. It is an optional experiment, not a requirement to install or adopt another methodology.
 
 [Compounding Engineering](https://github.com/grove/compounding-engineering) is a complementary collection about the economics of developing capabilities: which recurring work or dependencies can disappear, and whether earlier investments make different capabilities easier to develop. It already addresses many of the organizational questions raised here. We draw on that work rather than recreate its methods; our narrower concern is what happens at the interfaces between disciplines.
 
