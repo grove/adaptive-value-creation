@@ -40,6 +40,11 @@ The [interface adoption exercise](./how-it-works.md#try-one-interface-improvemen
 
 [Compounding Engineering](https://github.com/grove/compounding-engineering) is a complementary collection about the economics of developing capabilities: which recurring work or dependencies can disappear, and whether earlier investments make different capabilities easier to develop. It already addresses many of the organizational questions raised here. We draw on that work rather than recreate its methods; our narrower concern is what happens at the interfaces between disciplines.
 
+The optional [shared vocabulary](https://grove.github.io/compounding-engineering/start/compounding-organizations.html#shared-vocabulary)
+distinguishes engineering, value, capability and human learning outcomes.
+The research question here remains the interfaces and shared
+outcomes, not a universal engineering workflow.
+
 ## What is the research contribution?
 
 Closing the customer feedback loop and organizing around value are established ideas, not inventions of this project. [HYPEX](https://doi.org/10.1007/978-3-319-11283-1_13) and [RIGHT](https://doi.org/10.1016/j.jss.2016.03.034) are especially close predecessors in continuous experimentation. [Evidence-Based Management](https://www.scrum.org/resources/online-evidence-based-management-guide) and [Team Topologies](https://teamtopologies.com/key-concepts-content/team-interaction-modeling-with-team-topologies) provide complementary perspectives on outcomes and team interaction.
