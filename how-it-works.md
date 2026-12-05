@@ -47,11 +47,26 @@ The teams agree on a minimal measurement contract: stable experiment assignment,
 
 This is a feedback path from observation into context and design, before any release.
 
+The teams also keep a small set of reviewed, synthetic domain scenarios:
+an interrupted but unexpired session, an expired session, and an attempt to
+resume another person's session. Discovery uses them to discuss the intended
+experience, security identifies the binding guarantees, engineering derives
+acceptance checks, and analytics uses them to reason about the events a
+comparison needs. Link the authoritative session policy and its revision;
+the scenarios illustrate it rather than replacing it. When that policy
+changes, the affected scenario and evidence must be reviewed.
+
+[Reusable domain scenarios](https://grove.github.io/patterns-of-compounding-engineering/patterns/reusable-domain-scenarios.html)
+describes this practice. The same case can serve different disciplines
+without making their claims interchangeable. It may reduce repeated
+explanation, or it may simply become another stale artifact; try it on a
+later task with someone who was not part of the original discussion.
+
 ### Agent Execution — let engineering decide how
 
 The initial idea was to build a new resume mechanism. A coding agent discovers an existing resumable workflow that might satisfy the need with less duplication. Engineering investigates whether the existing mechanism can preserve identity assurance, including session expiration and isolation between users.
 
-This is where [Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering) applies. Engineering owns its execution, technical strategy and capability loops. The product hypothesis does not prescribe the implementation, and the agent cannot relax binding security requirements. [Adaptive Agentic Software Engineering](https://github.com/grove/adaptive-agentic-software-engineering) complements that technical judgment with a recoverable engineering outcome: the owning issue links to the authoritative hypothesis, applicable security decisions, current revision, open work and remaining verification. Another worker can continue without the original conversation.
+This is where [Self-Steering Software Engineering](https://github.com/grove/self-steering-software-engineering) applies. Engineering owns its execution, technical strategy and capability loops. The product hypothesis does not prescribe the implementation, and the agent cannot relax binding security requirements. If a small comparison between resuming the existing flow and a separate implementation answers the technical question, there is no need to build both as production candidates. Discovery and security still own the trade-offs that change the intended experience or guarantees. The [engineering by selection](https://grove.github.io/reimagining-software-engineering/essays/engineering-by-selection.html) perspective suggests limiting alternatives to those that could change a decision, rather than generating work that exceeds the teams' capacity to evaluate it. [Adaptive Agentic Software Engineering](https://github.com/grove/adaptive-agentic-software-engineering) complements that technical judgment with a recoverable engineering outcome: the owning issue links to the authoritative hypothesis, applicable security decisions, current revision, open work and remaining verification. Another worker can continue without the original conversation.
 
 An investigation reveals that users cannot resume indefinitely because verification sessions expire. Engineering reports the constraint, alternatives and supporting evidence to discovery rather than silently narrowing the feature.
 

@@ -118,6 +118,30 @@ returns the evidence, alternatives and decision needed rather than silently
 changing acceptance. A justified decision not to build can be a useful
 outcome of the value loop without being misreported as completed implementation.
 
+### Spend decision capacity on differences that matter
+
+Cheap candidate implementations can help discovery learn before making a
+commitment. They can also create more consequential decisions than the
+organization can examine. [Engineering by selection](https://grove.github.io/reimagining-software-engineering/essays/engineering-by-selection.html)
+and [Managing abundant execution and scarce judgment](https://grove.github.io/reimagining-software-engineering/essays/managing-abundant-execution-and-scarce-judgment.html)
+examine that organizational trade-off.
+
+Before authorizing several alternatives, agree which decision they inform,
+whose judgment and independent evidence the comparison needs, and how much
+of that capacity is available. A technical comparison may eliminate a
+candidate without requiring a full product experiment. Alternatives that
+embody different commitments or user trade-offs still need a decision from
+their accountable owners. Include the option of no change; stop exploration
+when another candidate would not materially inform the decision.
+
+Regulate the intake of dependent work against actual review and evaluation
+capacity, rather than a universal concurrency limit. Count delayed decisions,
+rejected alternatives and the opportunity cost of attention. An improvement
+in candidate generation is not evidence that the organization selects better
+outcomes. Keep the ability of the relevant people to interpret unfamiliar
+evidence and challenge the comparison; fewer approvals are not necessarily
+better judgment.
+
 ### Does the dependency still need to exist?
 
 Better coordination is not always the right intervention. [Compounding Engineering](https://grove.github.io/compounding-engineering/foundations.html) distinguishes making existing work faster, automating a repeated procedure, and transforming work by removing the need for that procedure. This distinction applies directly to cross-disciplinary interfaces.
